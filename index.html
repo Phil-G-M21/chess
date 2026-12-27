@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Chess</title>
+<meta name="description" content="Open the link and play. No account, no app.">
+<meta name="theme-color" content="#12302a">
+<meta property="og:title" content="Your move. Let's play chess.">
+<meta property="og:description" content="Open the link and play. No account, no app.">
+<meta property="og:image" content="https://phil-g-m21.github.io/chess/assets/preview.png">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/pieces.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="app" data-view="home">
+  <section class="table">
+    <div class="strip" id="themStrip"><span class="who" id="themName">Opponent</span><span class="taken" id="themTaken"></span><span class="link" id="themLink"></span></div>
+    <div class="board" id="board"></div>
+    <div class="strip" id="meStrip"><span class="who" id="meName">You</span><span class="taken" id="meTaken"></span></div>
+    <div class="promo" id="promo" hidden role="dialog" aria-label="Choose a piece"></div>
+  </section>
+
+  <section class="side">
+    <div id="home" class="panel">
+      <h1>Play a friend</h1>
+      <p>Make a game, send the link. When they open it you are both at the board.</p>
+      <div class="pick" role="radiogroup" aria-label="Your side">
+        <label><input type="radio" name="side" value="w" checked><span>White</span></label>
+        <label><input type="radio" name="side" value="r"><span>Random</span></label>
+        <label><input type="radio" name="side" value="b"><span>Black</span></label>
+      </div>
+      <button class="btn main" id="create">Create game</button>
+      <button class="btn" id="resume" hidden>Go back to your last game</button>
+      <form id="joinForm" class="join">
+        <label for="joinCode">Got a code?</label>
+        <div><input id="joinCode" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="120" placeholder="Code or link"><button class="btn">Join</button></div>
+      </form>
+    </div>
+
+    <div id="invite" class="panel" hidden>
+      <h2>Send them this link</h2>
+      <p class="url" id="url"></p>
+      <a class="btn main" id="whatsapp" target="_blank" rel="noopener">Send on WhatsApp</a>
+      <button class="btn" id="copy">Copy link</button>
+      <p class="quiet">Or tell them the code <strong id="codeText"></strong></p>
+      <p class="quiet" id="inviteStatus" aria-live="polite"></p>
+      <button class="text" id="cancel">Cancel game</button>
+    </div>
+
+    <div id="joining" class="panel" hidden>
+      <h2 id="joiningTitle">Joining the game</h2>
+      <p id="joiningText" aria-live="polite"></p>
+      <button class="text" id="joiningBack">Start your own game instead</button>
+    </div>
+
+    <div id="play" class="panel" hidden>
+      <h2 id="status" aria-live="polite"></h2>
+      <p class="quiet" id="note" aria-live="polite"></p>
+      <div id="offer" class="offer" hidden></div>
+      <div id="hints" class="hints" hidden></div>
+      <ol id="moves" class="moves" aria-label="Moves"></ol>
+      <div class="actions" id="actions"></div>
+    </div>
+  </section>
+</main>
+<noscript>This game needs JavaScript turned on.</noscript>
+<script src="vendor/peerjs.min.js"></script>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
