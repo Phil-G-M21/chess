@@ -300,8 +300,25 @@ function drawHints() {
   });
 }
 
+// Says on the home screen whether this browser is unlocked. Each browser keeps its own.
+function ownerNote(text) {
+  let note = $('ownerNote');
+  if (!note) {
+    note = document.createElement('p');
+    note.id = 'ownerNote';
+    note.className = 'quiet';
+    note.setAttribute('role', 'status');
+    $('create').before(note);
+  }
+  note.textContent = text;
+  note.hidden = !text;
+}
+
 async function unlock() {
+  const tried = location.hash.startsWith('#key=');
   try { owner = await checkOwner(); } catch { owner = false; }
+  ownerNote(owner ? 'Hints are on in this browser.'
+    : tried ? 'That private link did not work. Copy the whole link and open it again.' : '');
   if (!owner || engine) return;
   hints = await import('./hints.js');
   engine = new hints.Engine();
@@ -313,8 +330,16 @@ async function unlock() {
 document.querySelectorAll('[name=side]').forEach((r) => r.addEventListener('change', previewSide));
 $('create').onclick = () => enter(Match.create(document.querySelector('[name=side]:checked').value));
 $('cancel').onclick = $('joiningBack').onclick = goHome;
-$('joinForm').onsubmit = (e) => {
+$('joinForm').onsubmit = async (e) => {
   e.preventDefault();
+  // The owner can paste the private link here instead of opening it.
+  const key = $('joinCode').value.trim().match(/#key=([\w-]+)$/);
+  if (key) {
+    $('joinCode').value = '';
+    history.replaceState(null, '', `${location.pathname}#key=${key[1]}`);
+    await unlock();
+    return;
+  }
   const code = parseCode($('joinCode').value);
   if (code) enter(Match.open(code)); else $('joinCode').focus();
 };
